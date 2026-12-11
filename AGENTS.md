@@ -153,6 +153,15 @@ make test
 - 用語を追加する際は `.concept/term_queue.yml` を使用
 - 不変条件を変更する際は `.concept/invariants.yml` を更新
 
+## リポジトリ運用標準
+
+このリポジトリはTAS共通のリポ運用標準（tas-repository-standard `registry/standards.yaml`）および `repository-standard-maintenance` スキルに従う。
+
+- [docs/DOT.md](docs/DOT.md) - worker向け運用ガイダンス
+- [docs/GOAL.md](docs/GOAL.md) - 現在のゴールと次のアクション
+- [docs/MILESTONES.md](docs/MILESTONES.md) - マイルストーンと作業項目
+- `COMMIT_GUARD.json` / `tools/commit_guard.py` - commit guard
+
 ## 関連ドキュメント
 
 - [CLAUDE.md](CLAUDE.md) - Claude向け特化指示
