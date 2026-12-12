@@ -153,6 +153,11 @@ make test
 - 用語を追加する際は `.concept/term_queue.yml` を使用
 - 不変条件を変更する際は `.concept/invariants.yml` を更新
 
+- 共通運用の仕組みへの接続
+  - 共有標準カタログ: [tas-repository-standard/registry/standards.yaml](tas-repository-standard/registry/standards.yaml)
+  - 共有標準メンテナンススキル: `repository-standard-maintenance`
+  - ローカル正本: [LOOP.md](LOOP.md), [docs/GOAL.md](docs/GOAL.md), [docs/MILESTONES.md](docs/MILESTONES.md)
+
 ## 関連ドキュメント
 
 - [CLAUDE.md](CLAUDE.md) - Claude向け特化指示
