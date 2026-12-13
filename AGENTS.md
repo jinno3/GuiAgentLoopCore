@@ -161,6 +161,12 @@ make test
 - 用語を追加する際は `.concept/term_queue.yml` を使用
 - 不変条件を変更する際は `.concept/invariants.yml` を更新
 
+## 共通運用の仕組みへの接続
+
+- 共通標準の正本は [tas-repository-standard のカタログ](https://github.com/nobu007/tas-repository-standard/blob/main/registry/standards.yaml)。標準の更新・適用は `repository-standard-maintenance` skill の経路に従い、共有ルールをここへ複製しない。
+- 作業開始時は [GOAL](docs/GOAL.md) の単一 `Next Action`、[MILESTONES](docs/MILESTONES.md) の対応 Work、[ワーカー手順](docs/DOT.md)、および本書・[LOOP](LOOP.md)を確認する。
+- このリポジトリの目的と製品境界は [PURPOSE.md](PURPOSE.md)、受入方法と開発手順は [CONTRIBUTING.md](CONTRIBUTING.md) を参照する。
+
 ## 関連ドキュメント
 
 - [CLAUDE.md](CLAUDE.md) - Claude向け特化指示
