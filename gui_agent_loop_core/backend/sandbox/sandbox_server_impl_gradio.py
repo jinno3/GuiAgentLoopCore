@@ -25,7 +25,11 @@ def sandbox_server(interpreter_manager: InterpreterManager, test_mode: bool = Fa
 
         def _change_agent(agent_name):
             print("_change_agent agent_name=", agent_name)
-            return AgentName.SUPERVISOR.value if agent_name == AgentName.AGENT_EXECUTOR.value else AgentName.AGENT_EXECUTOR.value
+            return (
+                AgentName.SUPERVISOR.value
+                if agent_name == AgentName.AGENT_EXECUTOR.value
+                else AgentName.AGENT_EXECUTOR.value
+            )
 
         agent_name.change(
             fn=_change_agent,
@@ -54,7 +58,14 @@ class DummyGuiAgentInterpreter(GuiAgentInterpreterABC):
 
         response_core = GuiAgentInterpreterChatResponse()
         response_core.role = GuiAgentInterpreterChatMessage.Role.ASSISTANT
-        response_core.content = request_core.content + "\nchat_core response."
+        if isinstance(request_core, str):
+            request_content = request_core
+        elif isinstance(request_core, list):
+            request_content = request_core[-1].content
+        else:
+            request_content = request_core.content
+
+        response_core.content = request_content + "\nchat_core response."
         return response_core
 
 
