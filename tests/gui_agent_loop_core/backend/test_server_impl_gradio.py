@@ -23,8 +23,9 @@ def create_mock_components():
 @pytest.fixture
 def mock_interpreter_manager():
     manager = Mock(spec=InterpreterManager)
-    manager.create_session_instance = Mock(return_value="test_session")
-    manager.chat_gradio_like = Mock(return_value="test_response")
+    manager.create_session_instance = Mock(return_value=InterpreterManager.ChatSession("test_session"))
+    manager.chat_gradio_like = Mock(return_value=iter(["test_response"]))
+    manager.chat = Mock(return_value=iter(["test_response"]))
     manager.auto_chat = Mock(return_value="auto_chat_response")
     manager.update_state_view = Mock(return_value="state_view_response")
     manager.update_agent_name_view = Mock(return_value="agent_name_response")
@@ -44,8 +45,8 @@ def test_component_types(mock_interpreter_manager):
 
 # Test case for verifying the interpreter manager methods
 def test_interpreter_manager_methods(mock_interpreter_manager):
-    assert mock_interpreter_manager.create_session_instance() == "test_session"
-    assert mock_interpreter_manager.chat_gradio_like() == "test_response"
+    assert mock_interpreter_manager.create_session_instance().session_id == "test_session"
+    assert list(mock_interpreter_manager.chat_gradio_like()) == ["test_response"]
     assert mock_interpreter_manager.auto_chat() == "auto_chat_response"
     assert mock_interpreter_manager.update_state_view() == "state_view_response"
     assert mock_interpreter_manager.update_agent_name_view() == "agent_name_response"
@@ -76,7 +77,7 @@ def test_create_interface_chat(mock_get_components, mock_interpreter_manager):
 
 # Integration test for Gradio UI interactions
 def test_gradio_ui_interactions(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate user interaction
     user_message = "Hello, how are you?"
@@ -85,16 +86,15 @@ def test_gradio_ui_interactions(mock_interpreter_manager):
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat_gradio_like.assert_called_once_with(user_message, history)
 
 
 # Test for streaming response from LLM
 def test_streaming_response_from_llm(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate streaming response
     user_message = "Stream this response"
-    history = []
     response_stream = mock_interpreter_manager.chat(user_message, is_auto=False)
 
     # Collect the streaming response
@@ -104,21 +104,20 @@ def test_streaming_response_from_llm(mock_interpreter_manager):
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat.assert_called_once_with(user_message, is_auto=False)
 
 
 # Test for synchronous response from LLM
 def test_synchronous_response_from_llm(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate synchronous response
     user_message = "Give me a synchronous response"
-    history = []
     response = list(mock_interpreter_manager.chat(user_message, is_auto=False))
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat.assert_called_once_with(user_message, is_auto=False)
 
 
 def main():

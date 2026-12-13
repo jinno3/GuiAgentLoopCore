@@ -1,8 +1,5 @@
-import os
 import tempfile
-import time
 import unittest
-from unittest.mock import patch
 
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -13,7 +10,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 
-from gui_agent_loop_core.backend.sandbox.sandbox_server_impl_gradio import DummyGuiAgentInterpreter, sandbox_server
+from gui_agent_loop_core.backend.server_impl_gradio import _create_interface_chat
+from gui_agent_loop_core.backend.sandbox.sandbox_server_impl_gradio import DummyGuiAgentInterpreter
 from gui_agent_loop_core.core.interpreter_manager import InterpreterManager
 
 
@@ -46,41 +44,36 @@ class TestGradioIntegration(unittest.TestCase):
     def setUp(self):
         interpreter = DummyGuiAgentInterpreter()
         interpreter_manager = InterpreterManager(interpreter)
-        self.app = sandbox_server(interpreter_manager, test_mode=True)
-        self.app.launch(share=True)
+        self.app, _, _ = _create_interface_chat(interpreter_manager)
+        self.app.launch(server_name="127.0.0.1", share=False, prevent_thread_lock=True)
+        self.driver.get(self.app.local_url)
 
     def tearDown(self):
         self.app.close()
 
     def test_gradio_ui_interactions(self):
-        input_box = self.driver.find_element(By.TAG_NAME, "input")
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Hello, how are you?")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
-        response = wait.until(EC.presence_of_element_located((By.CLASS_NAME, "output")))
-
-        self.assertIn("chat_core response", response.text)
+        self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
     def test_streaming_response_from_llm(self):
-        input_box = self.driver.find_element(By.TAG_NAME, "input")
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Stream this response")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
-        response = wait.until(EC.presence_of_element_located((By.CLASS_NAME, "output")))
-
-        self.assertIn("chat_core response", response.text)
+        self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
     def test_synchronous_response_from_llm(self):
-        input_box = self.driver.find_element(By.TAG_NAME, "input")
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Give me a synchronous response")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
-        response = wait.until(EC.presence_of_element_located((By.CLASS_NAME, "output")))
-
-        self.assertIn("chat_core response", response.text)
+        self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
 
 if __name__ == "__main__":

@@ -101,8 +101,8 @@ def sample_sync_single_value():
 
 
 async def test_async_gui_agent_stream_wrapper():
-    test_async_aiter()
-    test_async_single_value_aiter()
+    await test_async_aiter()
+    await test_async_single_value_aiter()
 
 
 def test_sync_gui_agent_stream_wrapper():
@@ -135,5 +135,5 @@ def test_sync_single_value_iter():
 
 
 if __name__ == "__main__":
-    test_async_gui_agent_stream_wrapper()
+    asyncio.run(test_async_gui_agent_stream_wrapper())
     test_sync_gui_agent_stream_wrapper()
