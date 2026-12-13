@@ -40,6 +40,14 @@
 
 ## 行動規範
 
+### 現在の作業入口
+
+作業の開始・再開・完了時は [現在の作業](docs/GOAL.md) と、そこから参照される
+[マイルストーン](docs/MILESTONES.md)・[ワーカー指示書](docs/DOT.md) を照合する。
+実行するのは GOAL が指す一意な `Status: ready` Work だけとし、完了時は受入証拠を確認して
+MILESTONES の状態と GOAL の次の一手を同じ変更で更新する。これらの文書は目的・権限・資源制約を
+拡張しない。実行可否は既存の LOOP と TAS gate に従う。
+
 ### このリポジトリでやるべきこと
 
 - Centralized Conversation Management: Interpreter component centralizes conversation flow, state management, and agent coordination
