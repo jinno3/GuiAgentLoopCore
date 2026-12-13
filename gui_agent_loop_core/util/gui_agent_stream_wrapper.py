@@ -135,5 +135,5 @@ def test_sync_single_value_iter():
 
 
 if __name__ == "__main__":
-    test_async_gui_agent_stream_wrapper()
+    asyncio.run(test_async_gui_agent_stream_wrapper())
     test_sync_gui_agent_stream_wrapper()

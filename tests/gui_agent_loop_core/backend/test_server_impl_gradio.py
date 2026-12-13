@@ -24,7 +24,8 @@ def create_mock_components():
 def mock_interpreter_manager():
     manager = Mock(spec=InterpreterManager)
     manager.create_session_instance = Mock(return_value=InterpreterManager.ChatSession("test_session"))
-    manager.chat_gradio_like = Mock(return_value="test_response")
+    manager.chat_gradio_like = Mock(return_value=iter(["test_response"]))
+    manager.chat = Mock(return_value=iter(["test_response"]))
     manager.auto_chat = Mock(return_value="auto_chat_response")
     manager.update_state_view = Mock(return_value="state_view_response")
     manager.update_agent_name_view = Mock(return_value="agent_name_response")
@@ -45,7 +46,7 @@ def test_component_types(mock_interpreter_manager):
 # Test case for verifying the interpreter manager methods
 def test_interpreter_manager_methods(mock_interpreter_manager):
     assert mock_interpreter_manager.create_session_instance().session_id == "test_session"
-    assert mock_interpreter_manager.chat_gradio_like() == "test_response"
+    assert list(mock_interpreter_manager.chat_gradio_like()) == ["test_response"]
     assert mock_interpreter_manager.auto_chat() == "auto_chat_response"
     assert mock_interpreter_manager.update_state_view() == "state_view_response"
     assert mock_interpreter_manager.update_agent_name_view() == "agent_name_response"

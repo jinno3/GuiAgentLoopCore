@@ -52,27 +52,27 @@ class TestGradioIntegration(unittest.TestCase):
         self.app.close()
 
     def test_gradio_ui_interactions(self):
-        input_box = self.driver.find_element(By.CSS_SELECTOR, 'input[type="text"]')
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Hello, how are you?")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
         self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
     def test_streaming_response_from_llm(self):
-        input_box = self.driver.find_element(By.CSS_SELECTOR, 'input[type="text"]')
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Stream this response")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
         self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
     def test_synchronous_response_from_llm(self):
-        input_box = self.driver.find_element(By.CSS_SELECTOR, 'input[type="text"]')
+        wait = WebDriverWait(self.driver, 10)
+        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[type="text"], textarea')))
         input_box.send_keys("Give me a synchronous response")
         input_box.send_keys(Keys.RETURN)
 
-        wait = WebDriverWait(self.driver, 10)
         self.assertTrue(wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "body"), "chat_core response")))
 
 
