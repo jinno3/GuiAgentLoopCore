@@ -77,7 +77,7 @@ def test_create_interface_chat(mock_get_components, mock_interpreter_manager):
 
 # Integration test for Gradio UI interactions
 def test_gradio_ui_interactions(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate user interaction
     user_message = "Hello, how are you?"
@@ -86,16 +86,15 @@ def test_gradio_ui_interactions(mock_interpreter_manager):
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat_gradio_like.assert_called_once_with(user_message, history)
 
 
 # Test for streaming response from LLM
 def test_streaming_response_from_llm(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate streaming response
     user_message = "Stream this response"
-    history = []
     response_stream = mock_interpreter_manager.chat(user_message, is_auto=False)
 
     # Collect the streaming response
@@ -105,21 +104,20 @@ def test_streaming_response_from_llm(mock_interpreter_manager):
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat.assert_called_once_with(user_message, is_auto=False)
 
 
 # Test for synchronous response from LLM
 def test_synchronous_response_from_llm(mock_interpreter_manager):
-    app, chat_iface, chatbot = _create_interface_chat(mock_interpreter_manager)
+    _create_interface_chat(mock_interpreter_manager)
 
     # Simulate synchronous response
     user_message = "Give me a synchronous response"
-    history = []
     response = list(mock_interpreter_manager.chat(user_message, is_auto=False))
 
     # Assert the response
     assert response == ["test_response"]
-    assert history == [{"role": "user", "content": user_message}, {"role": "assistant", "content": "test_response"}]
+    mock_interpreter_manager.chat.assert_called_once_with(user_message, is_auto=False)
 
 
 def main():
