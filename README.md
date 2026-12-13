@@ -119,6 +119,8 @@ This project uses AUTO decisions (provisional specifications) to resolve ambigui
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) - AI Agent Guidelines
+- [Current goal](docs/GOAL.md) and [milestones](docs/MILESTONES.md) - Current work and acceptance
+- [Worker instructions](docs/DOT.md) - Repository-specific work and verification guidance
 - [CLAUDE.md](CLAUDE.md) - Claude-specific Instructions
 - [ARCHITECTURE.md](ARCHITECTURE.md) - Architecture Overview
 - [GLOSSARY.md](GLOSSARY.md) - Terminology
