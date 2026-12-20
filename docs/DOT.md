@@ -8,7 +8,7 @@ grant new permissions.
 
 - Current goal: [GOAL.md](GOAL.md)
 - Current Work and acceptance: [MILESTONES.md](MILESTONES.md#work-wp-galc-backend-001)
-- Long-term plan: [ORDER.md](../ORDER.md)
+- Long-term plan: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) and short-term plan: [ORDER.md](../ORDER.md)
 - Repository purpose and constraints: [PURPOSE.md](../PURPOSE.md), [AGENTS.md](../AGENTS.md), [LOOP.md](../LOOP.md), and [SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md)
 - Target Plan ID: `PLAN-GALC-BACKEND-001`
 - Target Work ID: `WP-GALC-BACKEND-001`

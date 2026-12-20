@@ -1,4 +1,9 @@
-# GuiAgentLoopCore — Long-Term Plan
+# GuiAgentLoopCore — Short-Term Plan
+
+Durable overall plan (outcomes, dependencies, evidence, revision criteria):
+[docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md). This file keeps the
+short-term outcomes, priorities, constraints, and Plan IDs for the current
+execution wave.
 
 Plan reviewed: 2026-12-12. Baseline: `f05516587602659a9e8b2cd9267685e3c613436f`.
 

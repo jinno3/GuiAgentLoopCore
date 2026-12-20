@@ -1,7 +1,7 @@
 # GuiAgentLoopCore — Backend Boundary Milestones
 
 Plan baseline: `f05516587602659a9e8b2cd9267685e3c613436f` (reviewed 2026-12-12).
-Long-term plan: [ORDER.md](../ORDER.md). Purpose and constraints: [PURPOSE.md](../PURPOSE.md),
+Long-term plan: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md). Short-term plan: [ORDER.md](../ORDER.md). Purpose and constraints: [PURPOSE.md](../PURPOSE.md),
 [AGENTS.md](../AGENTS.md), and [LOOP.md](../LOOP.md).
 Worker instructions: [DOT.md](DOT.md).
 
