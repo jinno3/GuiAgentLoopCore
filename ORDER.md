@@ -1,6 +1,7 @@
-# GuiAgentLoopCore — Long-Term Plan
+# GuiAgentLoopCore — Short-Term Plan
 
 Plan reviewed: 2026-12-12. Baseline: `f05516587602659a9e8b2cd9267685e3c613436f`.
+Durable overall plan: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md).
 
 ## Purpose and boundaries
 

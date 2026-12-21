@@ -2,7 +2,8 @@
 
 ## Canonical References
 
-- Long-term plan: [ORDER.md](../ORDER.md)
+- Short-term plan: [ORDER.md](../ORDER.md)
+- Durable overall plan: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)
 - Work status and acceptance: [MILESTONES.md](MILESTONES.md)
 - Worker guidance: [DOT.md](DOT.md)
 - Repository purpose: [PURPOSE.md](../PURPOSE.md)
